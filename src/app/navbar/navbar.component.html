@@ -1,0 +1,35 @@
+<nav class="navbar" [class.scrolled]="isScrolled">
+    <div class="container navbar-container">
+        <div class="logo">
+            <a routerLink="/">LUXE <span>RESORTS</span></a>
+        </div>
+
+        <!-- Desktop Menu -->
+        <ul class="nav-links">
+            <li><a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">Home</a></li>
+            <li><a routerLink="/explore" routerLinkActive="active">Destinations</a></li>
+            <li><a href="#">Experiences</a></li>
+            <li><a href="#">About Us</a></li>
+        </ul>
+
+        <div class="nav-actions">
+            <button class="btn-book">Book Now</button>
+            <button class="mobile-toggle" (click)="toggleMobileMenu()">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" [class.open]="isMobileMenuOpen">
+        <ul>
+            <li><a routerLink="/" (click)="toggleMobileMenu()">Home</a></li>
+            <li><a routerLink="/explore" (click)="toggleMobileMenu()">Destinations</a></li>
+            <li><a href="#" (click)="toggleMobileMenu()">Experiences</a></li>
+            <li><a href="#" (click)="toggleMobileMenu()">About Us</a></li>
+            <li><button class="btn-book mobile" (click)="toggleMobileMenu()">Book Now</button></li>
+        </ul>
+    </div>
+</nav>

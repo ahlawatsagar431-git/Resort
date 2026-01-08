@@ -1,0 +1,90 @@
+<section class="all-resorts-page">
+    <div class="header-section">
+        <h1 class="page-title">Explore Our World</h1>
+        <p class="page-subtitle">Discover 100 luxury destinations across 40 countries</p>
+    </div>
+
+    <div class="filter-bar sticky-top">
+        <div class="container">
+            <div class="filters-wrapper">
+                <div class="filter-group">
+                    <label for="countrySelect">Destination</label>
+                    <select id="countrySelect" [(ngModel)]="selectedCountry" (change)="filterResorts()">
+                        <option value="All Countries">All Countries</option>
+                        <option *ngFor="let country of countries" [value]="country">{{ country }}</option>
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <label for="terrainSelect">Experience</label>
+                    <select id="terrainSelect" [(ngModel)]="selectedTerrain" (change)="filterResorts()">
+                        <option value="All Terrains">All Experiences</option>
+                        <option value="Beach">Beach & Coast</option>
+                        <option value="Mountain">Mountain & Ski</option>
+                        <option value="Forest">Forest & Nature</option>
+                        <option value="Desert">Desert & Safari</option>
+                        <option value="Island">Private Islands</option>
+                        <option value="City">Urban Luxury</option>
+                    </select>
+                </div>
+
+                <div class="results-count">
+                    <span>{{ filteredResorts.length }}</span> Resorts Found
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="resorts-grid-section">
+        <div class="container">
+
+            <!-- Featured Resort Spotlight -->
+            <div class="featured-spotlight"
+                *ngIf="featuredResort && selectedCountry === 'All Countries' && selectedTerrain === 'All Terrains'">
+                <div class="spotlight-content" appScrollAnimation animationType="slide-left">
+                    <span class="spotlight-label">Editor's Pick</span>
+                    <h2 class="spotlight-title">{{ featuredResort.name }}</h2>
+                    <div class="spotlight-info">
+                        <span>📍 {{ featuredResort.country }}</span>
+                        <span>★ {{ featuredResort.rating }} / 5.0</span>
+                    </div>
+                    <p class="price-tag">Starting from <strong>${{ featuredResort.price }}</strong></p>
+                    <button class="view-btn">Explore This Resort</button>
+                </div>
+                <div class="spotlight-image" appScrollAnimation animationType="zoom-in">
+                    <img [src]="featuredResort.image" [alt]="featuredResort.name">
+                </div>
+            </div>
+
+            <!-- Empty State -->
+            <div *ngIf="filteredResorts.length === 0" class="empty-state">
+                <p>No resorts found matching your criteria.</p>
+            </div>
+
+            <div class="resorts-grid">
+                <div class="resort-card" *ngFor="let resort of visibleResorts; let i = index" appScrollAnimation
+                    animationType="fade-in">
+                    <div class="card-image">
+                        <img [src]="resort.image" [alt]="resort.name" loading="lazy">
+                        <div class="gradient-overlay"></div>
+                        <div class="terrain-tag">{{ resort.terrain }}</div>
+                        <div class="rating-badge"><span>★</span> {{ resort.rating }}</div>
+                    </div>
+                    <div class="card-details">
+                        <div class="card-location">{{ resort.country }}</div>
+                        <h3 class="card-title">{{ resort.name }}</h3>
+                        <div class="card-bottom">
+                            <div class="price">From <strong>${{ resort.price }}</strong><span>/ night</span></div>
+                            <button class="view-btn">View Details</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Load More -->
+            <div class="load-more-container" *ngIf="visibleResorts.length < filteredResorts.length">
+                <button class="load-more-btn" (click)="loadMore()">Load More Destinations</button>
+            </div>
+        </div>
+    </div>
+</section>

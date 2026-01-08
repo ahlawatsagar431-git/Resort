@@ -1,0 +1,216 @@
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  padding: 25px 0;
+  z-index: 1000;
+  transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  background-color: transparent;
+  color: var(--color-text-rich);
+
+  &.scrolled {
+    background-color: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    padding: 15px 0;
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.05);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+  }
+}
+
+.navbar-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  a {
+    font-family: var(--font-serif);
+    font-size: 1.8rem;
+    font-weight: 600;
+    text-decoration: none;
+    color: var(--color-text-rich);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    transition: color 0.3s ease;
+
+    span {
+      color: var(--color-gold);
+    }
+  }
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 50px;
+  margin: 0;
+  padding: 0;
+
+  @media (max-width: 900px) {
+    display: none;
+  }
+
+  li {
+    a {
+      text-decoration: none;
+      color: var(--color-text-primary);
+      font-family: var(--font-sans);
+      font-weight: 500;
+      font-size: 1rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      font-size: 0.85rem;
+      transition: all 0.3s ease;
+      position: relative;
+      padding-bottom: 5px;
+
+      &::after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 0;
+        height: 2px;
+        background-color: var(--color-gold);
+        transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+
+      &:hover, &.active {
+        color: var(--color-text-rich);
+        &::after {
+          width: 100%;
+        }
+      }
+    }
+  }
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.btn-book {
+  background-color: var(--color-text-rich);
+  color: var(--color-white);
+  border: 1px solid var(--color-text-rich);
+  padding: 12px 30px;
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  cursor: pointer;
+  transition: all 0.4s ease;
+  min-width: 140px;
+
+  &:hover {
+    background-color: var(--color-gold);
+    border-color: var(--color-gold);
+    color: var(--color-white);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(192, 160, 98, 0.3);
+  }
+
+  @media (max-width: 900px) {
+    display: none;
+  }
+  
+  &.mobile {
+    display: inline-block;
+    width: 100%;
+    margin-top: 30px;
+    text-align: center;
+    background-color: var(--color-gold);
+    border-color: var(--color-gold);
+  }
+}
+
+.mobile-toggle {
+  display: none;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 30px;
+  height: 20px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  z-index: 1001;
+
+  @media (max-width: 900px) {
+    display: flex;
+  }
+
+  span {
+    height: 2px;
+    width: 100%;
+    background-color: var(--color-text-rich);
+    transition: all 0.3s ease;
+  }
+}
+
+// Mobile Menu Styles
+.mobile-menu {
+  position: fixed;
+  top: 0;
+  right: -100%;
+  width: 100%;
+  max-width: 400px;
+  height: 100vh;
+  background-color: var(--color-bg);
+  box-shadow: -10px 0 40px rgba(0,0,0,0.1);
+  padding: 100px 50px;
+  transition: right 0.5s cubic-bezier(0.77, 0, 0.175, 1);
+  z-index: 999;
+  display: flex;
+  flex-direction: column;
+
+  &.open {
+    right: 0;
+  }
+
+  ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+
+    li {
+      margin-bottom: 30px;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: all 0.4s ease;
+
+      // Stagger animation for menu items
+      @for $i from 1 through 6 {
+        &:nth-child(#{$i}) {
+          transition-delay: 0.1s + ($i * 0.1s);
+        }
+      }
+
+      a {
+        font-family: var(--font-serif);
+        font-size: 2rem;
+        text-decoration: none;
+        color: var(--color-text-rich);
+        display: block;
+        transition: color 0.3s;
+
+        &:hover {
+          color: var(--color-gold);
+          padding-left: 10px;
+        }
+      }
+    }
+  }
+}
+
+// When menu is open, show items
+.mobile-menu.open ul li {
+  opacity: 1;
+  transform: translateY(0);
+}

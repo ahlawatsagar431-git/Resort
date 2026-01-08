@@ -1,0 +1,205 @@
+<section class="hero-section">
+  <div class="hero-bg-wrapper">
+    <img src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?q=80&w=1600&auto=format&fit=crop"
+      alt="Poolside Resort" class="hero-bg">
+    <div class="gradient-overlay"></div>
+  </div>
+
+  <div class="hero-content" appScrollAnimation animationType="fade-in" delay="0ms">
+    <div class="hero-top-text">WELCOME TO</div>
+    <h1 class="hero-logo">The Grand</h1>
+    <div class="hero-sub-text">RESORT & SPA HOTEL</div>
+
+    <button class="btn-learn-more" routerLink="/explore">LEARN MORE</button>
+  </div>
+</section>
+
+<section class="grandeur-section">
+  <div class="container text-center">
+    <h2 class="grandeur-title" appScrollAnimation animationType="slide-left">
+      Classic grandeur meets<br>
+      <span class="italic-accent">modern elegance</span>
+    </h2>
+
+    <div class="grandeur-content-wrapper">
+      <div class="grandeur-image-wrapper" appScrollAnimation animationType="zoom-in" delay="200ms">
+        <img src="https://images.unsplash.com/photo-1505691938895-1758d7feb511?q=80&w=800&auto=format&fit=crop"
+          alt="Elegant Bed">
+        <div class="image-frame"></div>
+      </div>
+
+      <div class="grandeur-text-block" appScrollAnimation animationType="fade-in" delay="400ms">
+        <p>Experience a sanctuary where timeless architecture blends with contemporary luxury. Every corner is a
+          testament to our heritage, designed for your ultimate comfort.</p>
+        <div class="grandeur-caption">IN THE HEART OF THE CITY</div>
+        <div class="separator-line"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="awards-display-section">
+  <div class="awards-bg-wrapper">
+    <img src="https://images.unsplash.com/photo-1572331165267-854da2b00dc1?q=80&w=1600&auto=format&fit=crop"
+      alt="Resort Grounds" class="awards-bg">
+    <div class="awards-overlay"></div>
+  </div>
+
+  <div class="container">
+    <div class="awards-grid-new">
+      <div class="award-item" appScrollAnimation animationType="fade-in" delay="0ms">
+        <div class="award-icon">
+          <svg width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="0.8"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6" />
+            <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18" />
+            <path d="M4 22h16" />
+            <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22" />
+            <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22" />
+            <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z" />
+          </svg>
+        </div>
+        <p>2030 Hospitality<br>Excellence Awardee</p>
+      </div>
+
+      <div class="award-item" appScrollAnimation animationType="fade-in" delay="200ms">
+        <div class="award-icon">
+          <svg width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="0.8"
+            stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="8" r="7" />
+            <polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88" />
+          </svg>
+        </div>
+        <p>Travelers'<br>Choice 2030</p>
+      </div>
+
+      <div class="award-item" appScrollAnimation animationType="fade-in" delay="400ms">
+        <div class="award-icon">
+          <svg width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="0.8"
+            stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="7" width="20" height="14" rx="2" ry="2" />
+            <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" />
+          </svg>
+        </div>
+        <p>Ranked no. 2 in<br>Urban Journal's<br>Top City Hotels</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Page 2: About Section -->
+<section class="about-section">
+  <div class="container text-center">
+    <h3 class="about-title" appScrollAnimation animationType="slide-left">Welcome to your luxurious home away from home
+    </h3>
+    <div class="about-image-wrapper" appScrollAnimation animationType="slide-right">
+      <img src="https://images.unsplash.com/photo-1598928506311-c55ded91a20c?q=80&w=600&auto=format&fit=crop"
+        alt="Patio">
+    </div>
+    <p class="about-text" appScrollAnimation animationType="fade-in" delay="200ms">
+      About the hotel. Convince your prospective clients to choose you and your offerings by highlighting the qualities
+      that set you apart from the competition. Your audience is already on your website, so push a little bit harder to
+      seal the deal!
+    </p>
+  </div>
+</section>
+
+<!-- Page 3: Accommodations Section -->
+<section class="accommodations-section">
+  <div class="container">
+    <h2 class="section-title text-center" appScrollAnimation animationType="fade-in">Accommodations</h2>
+    <div class="rooms-grid">
+      <div class="room-card" *ngFor="let room of rooms; let i = index" appScrollAnimation animationType="fade-in"
+        [delay]="(i * 100) + 'ms'">
+        <div class="room-image">
+          <img [src]="room.image" [alt]="room.title">
+        </div>
+        <div class="room-details">
+          <p class="room-occupancy">{{ room.adults }} adults | {{ room.child }}</p>
+          <h3 class="room-title">{{ room.title }}</h3>
+          <p class="room-price">from ${{ room.price }} a night</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Page 4: Grand Penthouse Showcase -->
+<section class="penthouse-section">
+  <div class="penthouse-content">
+    <div class="bg-image-wrapper">
+      <img src="https://images.unsplash.com/photo-1566665797739-1674de7a421a?q=80&w=1600&auto=format&fit=crop"
+        class="bg-image" alt="Grand Penthouse">
+      <div class="overlay"></div>
+    </div>
+    <div class="penthouse-text-container" appScrollAnimation animationType="zoom-in">
+      <h2 class="penthouse-title">The Grand Penthouse</h2>
+      <h3 class="penthouse-subtitle">The Grand Experience</h3>
+      <p class="penthouse-desc">Enjoy a scenic view of the city or sea, while staying cool and cozy in our biggest suite
+        yet.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Page 5: Promos Section -->
+<section class="promos-section">
+  <div class="container">
+    <div class="promo-header text-center" appScrollAnimation animationType="fade-in">
+      <h4 class="promo-small-title">Special Offers</h4>
+      <h2 class="promo-title">The Grand Promo</h2>
+    </div>
+
+    <div class="promo-grid">
+      <div class="promo-card" *ngFor="let promo of promos; let i = index" appScrollAnimation
+        [animationType]="i % 2 === 0 ? 'slide-left' : 'slide-right'">
+        <div class="promo-image">
+          <img [src]="promo.image" [alt]="promo.title">
+          <div class="promo-overlay">
+            <div class="promo-text-content">
+              <h3>{{ promo.title }}</h3>
+              <p>{{ promo.desc }}</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Page 6: In the Press -->
+<section class="press-section">
+  <div class="container">
+    <h2 class="section-title text-center text-white" appScrollAnimation animationType="fade-in">In the Press</h2>
+    <div class="reviews-grid">
+      <div class="review-card" *ngFor="let review of reviews; let i = index" appScrollAnimation animationType="fade-in"
+        [delay]="(i * 100) + 'ms'">
+        <div class="quote-icon">“</div>
+        <p class="review-text">{{ review.quote }}</p>
+        <p class="review-author">- <strong>{{ review.author }}</strong></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer-section">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h3>Reservations Office</h3>
+        <p>📍 123 Anywhere St.,<br>Any City ST 12345</p>
+        <p>📱 123-456-7890</p>
+        <p>✉️ hello@reallygreatsite.com</p>
+      </div>
+      <div class="footer-col">
+        <h3>Office Hours</h3>
+        <p>Monday to Friday<br>9:00 am to 6:00 pm</p>
+        <p>Saturday<br>9:00 am to 12:00 noon</p>
+      </div>
+      <div class="footer-col">
+        <h3>Get Social</h3>
+        <p><a href="#">Facebook</a><br><a href="#">Instagram</a></p>
+        <button class="social-btn">Tag us in your photos!</button>
+      </div>
+    </div>
+  </div>
+</footer>
